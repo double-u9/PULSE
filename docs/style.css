@@ -73,8 +73,8 @@ h2{font-family:var(--mono);font-size:1.25rem;letter-spacing:.06em;margin:0;color
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .explain{font-family:var(--mono);font-size:.85rem;border:1px dashed var(--amb);padding:14px;color:var(--amb2);min-height:5.5em}
-.yaml{margin:0;background:#0b0c0a;border:1px solid var(--line);padding:16px;font-family:var(--mono);font-size:.84rem;line-height:2;overflow-x:auto}
-.yaml span{display:block;padding:0 8px;cursor:pointer;color:var(--txt);border-left:2px solid transparent}
+.yaml{margin:0;background:#0b0c0a;border:1px solid var(--line);padding:16px;font-family:var(--mono);font-size:.84rem;line-height:2;overflow-x:auto;white-space:normal}
+.yaml span{display:block;white-space:pre;padding:0 8px;cursor:pointer;color:var(--txt);border-left:2px solid transparent}
 .yaml span:hover,.yaml span.on,.yaml span:focus{background:rgba(255,179,71,.08);border-left-color:var(--amb);outline:0}
 
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
