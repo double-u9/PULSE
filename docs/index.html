@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE · a local lab for ML trading experiments</title>
+<meta name="description" content="PULSE runs a Python machine-learning pipeline for stock-direction experiments from a React dashboard: configure, execute, watch the logs, read the charts.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141513'/%3E%3Cpath d='M6 34h12l6-16 8 30 7-22 5 8h14' fill='none' stroke='%23ffb347' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 11h7l3-8 5 15 4-11 3 4h16"/></svg>PULSE</a>
+  <nav><a href="#run">Pipeline</a><a href="#models">Models</a><a href="#config">Config</a><a href="#screens">Screens</a><a href="#install">Install</a></nav>
+  <a class="gh" href="https://github.com/double-u9/PULSE">source ↗</a>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="lbl">CH1 · ML PIPELINE · LOCALHOST</p>
+      <h1>PULSE</h1>
+      <p class="lead">A local command centre for machine-learning trading experiments. Set the parameters, press execute, watch Python train its models line by line, then read the charts it leaves behind.</p>
+      <div class="cta"><a class="btn hot" href="https://github.com/double-u9/PULSE">Open the repository</a><a class="btn" href="#install">Install</a></div>
+      <p class="note">Research tool only. It reads historical prices and makes predictions; it does not place trades and is not financial advice.</p>
+    </div>
+  </section>
+
+  <section id="run" class="panel">
+    <div class="ph"><h2>Pipeline replay</h2><span class="lbl">10 stages · apps/ml_engine/main.py</span></div>
+    <ol class="stepper" id="stepper">
+      <li>Data &amp; Features</li><li>Class Balance</li><li>Walk-Forward</li><li>Feature Select</li><li>Scale &amp; Sequences</li>
+      <li>Train Models</li><li>Ensemble</li><li>SHAP + Evaluate</li><li>Prediction</li><li>Save Results</li>
+    </ol>
+    <div class="term">
+      <div class="term-bar"><span></span><span></span><span></span><em>sys.stdout</em><button id="exec" type="button">▶ Execute</button></div>
+      <pre id="out" aria-live="polite">Press Execute to replay the stage headers the engine prints.</pre>
+    </div>
+    <p class="fine">This replay only prints the engine's stage headers. Nothing is downloaded or trained in your browser.</p>
+  </section>
+
+  <section class="flow">
+    <h2>How a run travels</h2>
+    <div class="wire">
+      <div class="node"><b>React + Vite</b><span>/config, /run, /logs, /charts</span></div>
+      <i></i>
+      <div class="node"><b>Express API</b><span>spawns Python, keeps stdout</span></div>
+      <i></i>
+      <div class="node"><b>Python engine</b><span>yfinance → features → models</span></div>
+      <i></i>
+      <div class="node"><b>/results</b><span>charts, JSON, CSV, checkpoints</span></div>
+    </div>
+    <p class="sub">The page polls <code>/api/ml/status</code> while the run goes, so the stepper and the log scroll move with the engine. When it finishes, the dashboard and charts read straight from <code>/results</code>.</p>
+  </section>
+
+  <section id="models" class="panel">
+    <div class="ph"><h2>Models on the bench</h2><span class="lbl">PyTorch · XGBoost</span></div>
+    <div class="cards">
+      <article><b>LSTM</b><span>2 layers, 64 hidden</span></article>
+      <article><b>GRU</b><span>recurrent, sequence of 50 days</span></article>
+      <article><b>TCN</b><span>4 levels, 32 channels</span></article>
+      <article><b>Transformer</b><span>d_model 64, 4 heads, 2 layers</span></article>
+      <article><b>XGBoost</b><span>gradient-boosted trees, class-weighted</span></article>
+      <article><b>Ensemble</b><span>combines the trained models</span></article>
+    </div>
+    <ul class="ticks">
+      <li>Purged walk-forward validation with an embargo between folds.</li>
+      <li>Feature selection with mutual information and XGBoost, then one scaler.</li>
+      <li>SHAP charts that show which features pushed a prediction.</li>
+      <li>A simple 5/20 moving-average baseline to compare against.</li>
+      <li>Checkpoints saved without pickle, with SHA-256 sidecar files.</li>
+    </ul>
+  </section>
+
+  <section id="config" class="panel split">
+    <div>
+      <div class="ph"><h2>config.yaml</h2><span class="lbl">editable from the UI</span></div>
+      <p class="sub">Every run reads one file. The Config page edits it as a form or as raw YAML. Hover or tap a line to see what it does.</p>
+      <p class="explain" id="explain">Pick a line on the right.</p>
+    </div>
+<pre class="yaml" id="yaml"><span data-k="tickers">tickers: [AAPL, MSFT, GOOGL, AMZN, NVDA]</span>
+<span data-k="period">period: "10y"</span>
+<span data-k="seq">seq_len: 50</span>
+<span data-k="purge">purge_days: 5</span>
+<span data-k="epochs">epochs: 80</span>
+<span data-k="patience">patience: 15</span>
+<span data-k="walks">n_walks: 8</span>
+<span data-k="costs">commission_bps: 1   slippage_bps: 2</span>
+<span data-k="kelly">kelly_fraction: 0.2</span>
+<span data-k="stop">stop_loss_pct: 0.05</span>
+<span data-k="shap">run_shap: true</span></pre>
+  </section>
+
+  <section id="screens" class="panel">
+    <div class="ph"><h2>On screen</h2><span class="lbl">from the app</span></div>
+    <div class="shots">
+      <figure><img src="img/screen-1.webp" width="1400" height="788" loading="lazy" alt="Execution Engine page with a ten-stage progress bar and a live stdout log"><figcaption>Execution engine</figcaption></figure>
+      <figure><img src="img/screen-4.webp" width="1400" height="788" loading="lazy" alt="Visualizations page with a grid of rendered charts such as training curves, ROC curves and feature importance"><figcaption>Rendered charts</figcaption></figure>
+      <figure><img src="img/screen-6.webp" width="1400" height="788" loading="lazy" alt="Configuration page with collapsible groups and switches for experiment flags"><figcaption>Configuration</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install" class="panel">
+    <div class="ph"><h2>Install</h2><span class="lbl">Node 18+ · pnpm · Python 3.10+</span></div>
+<pre class="cmd"><code>git clone https://github.com/double-u9/PULSE.git
+cd PULSE
+pnpm install
+python -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r apps/ml_engine/requirements.txt
+cp .env.example .env               # set PYTHON_BIN to the .venv python
+pnpm dev                           # http://localhost:5173</code></pre>
+  </section>
+</main>
+
+<footer>
+  <span>PULSE by Mohammed Firas · AGPL-3.0</span>
+  <span>Not financial advice. No live trading.</span>
+  <a href="https://github.com/double-u9/PULSE">github.com/double-u9/PULSE</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
