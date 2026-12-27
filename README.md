@@ -195,3 +195,9 @@ pulse/
 - **Brokerage Integration**: *I cannot confirm real brokerage integration from the codebase.* The current pipeline fetches historical data and makes future predictions, but does **not** execute live financial trades on exchanges.
 - **Database**: The `packages/db` folder contains Drizzle ORM schemas, but real-time database usage for storing predictions history appears minimally integrated or aspirational at this stage; predictions rely heavily on static flat files (`.csv`, `.json`) stored in `/results`.
 - **Operating System Compatibility**: The backend utilizes cross-platform `path.resolve` logic for identifying the `.venv` Python binary, meaning it functions accurately on both Windows and Unix-based systems if `.env` is configured correctly.
+
+## License
+
+Copyright (C) 2026 Mohammed Firas
+
+Licensed under the [GNU Affero General Public License v3.0](LICENSE).
